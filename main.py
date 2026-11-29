@@ -4,6 +4,10 @@ from sys import exit
 from random import randint, choice
 import constants as const
 
+def draw_snake(list_snake):
+    for i in list_snake:
+        pygame.draw.rect(screen, const.GREEN, (i[0], i[1], 20, 20))
+
 #Algumas variáveis:
 x_snake = randint(40,600)
 y_snake = randint(50, 430)
@@ -13,6 +17,7 @@ x_control = 0
 y_control = 0
 list_snake = []
 points = 0
+initial = 1
 
 #Iniciando o pygame
 pygame.init()
@@ -69,15 +74,14 @@ while True:
     #Criando a cobra e a maça:
     x_snake += x_control
     y_snake += y_control
-    list_head = []
 
-    
-    snake = pygame.draw.rect(screen, const.GREEN, (x_snake, y_snake, 20, 20))
+    snake = pygame.draw.rect(screen, const.WHITE, (x_snake, y_snake, 20, 20))
     apple = pygame.draw.rect(screen, const.RED, (x_apple, y_apple, 20, 20))
 
     #Colisão:
     if snake.colliderect(apple):
         points += 1
+        initial += const.GROW
         x_apple = randint(40, 600)
         y_apple = randint(50, 430)
         sobreposta = True
@@ -89,4 +93,16 @@ while True:
                 if sobreposta:
                     x_apple == randint(40, 600)
                     y_apple = randint(50, 430)
+
+    #Impedindo a cobra de crescer infinitamente:
+    if len(list_snake) > initial:
+        del list_snake[0]
+
+    #Desenhando a cobra:
+    list_head = []
+    list_head.append(x_snake)
+    list_head.append(y_snake)
+    list_snake.append(list_head)
+    draw_snake(list_snake)
+
     pygame.display.update()
