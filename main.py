@@ -1,16 +1,18 @@
 import pygame
 from pygame.locals import *
 from sys import exit
-from random import randint
+from random import randint, choice
 import constants as const
 
 #Algumas variáveis:
-x_snake = randint(40,430)
-y_snake = randint(50, 600)
-x_apple = randint(40, 430)
-y_apple = randint(50, 600)
+x_snake = randint(40,600)
+y_snake = randint(50, 430)
+x_apple = randint(40, 600)
+y_apple = randint(50, 430)
 x_control = 0
 y_control = 0
+list_snake = []
+points = 0
 
 #Iniciando o pygame
 pygame.init()
@@ -67,5 +69,24 @@ while True:
     #Criando a cobra e a maça:
     x_snake += x_control
     y_snake += y_control
+    list_head = []
+
+    
     snake = pygame.draw.rect(screen, const.GREEN, (x_snake, y_snake, 20, 20))
+    apple = pygame.draw.rect(screen, const.RED, (x_apple, y_apple, 20, 20))
+
+    #Colisão:
+    if snake.colliderect(apple):
+        points += 1
+        x_apple = randint(40, 600)
+        y_apple = randint(50, 430)
+        sobreposta = True
+        while sobreposta:
+            sobreposta = False
+            for pedaco in list_snake:
+                if abs(pedaco[0] - x_apple) < 20 and abs(pedaco[1] - y_apple) < 20:
+                    sobreposta = True
+                if sobreposta:
+                    x_apple == randint(40, 600)
+                    y_apple = randint(50, 430)
     pygame.display.update()
